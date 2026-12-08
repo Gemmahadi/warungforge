@@ -1,0 +1,65 @@
+{
+  "schema": "warungforge.decision/v1",
+  "slug": "warung-kopi-senja",
+  "name": "Warung Kopi Senja",
+  "prompt": "Warung Kopi Senja — kopi tubruk, pisang goreng, wifi gratis, buka 07:00–22:00, pesan via WhatsApp",
+  "mode": "dry-run",
+  "status": "HIJAU",
+  "iterations": 1,
+  "duration_ms": 1279,
+  "created_at": "2026-12-07T23:33:28.559Z",
+  "site": "sites/warung-kopi-senja/",
+  "menu_items": 2,
+  "hours": "07:00–22:00",
+  "whatsapp": "6281234567890",
+  "decisions": [
+    {
+      "id": "tambah-tombol-whatsapp",
+      "alasan": "100% brief warung butuh kanal pesan; tombol WA hijau di hero + mengambang.",
+      "aksi": "tombol WA + link wa.me di hero, kartu info, dan tombol mengambang"
+    },
+    {
+      "id": "tambah-pencarian-menu",
+      "alasan": "Menu >5 item — pencarian live membantu pembeli menemukan menu.",
+      "aksi": "kolom cari dengan filter live di app.js"
+    },
+    {
+      "id": "status-buka-live",
+      "alasan": "Pembeli perlu tahu warung buka/tutup tanpa menelepon.",
+      "aksi": "badge Buka Sekarang dihitung dari jam buka di warung.json"
+    },
+    {
+      "id": "tonjolkan-wifi",
+      "alasan": "Brief menyebut wifi — fasilitas utama warung nongkrong.",
+      "aksi": "chip Wifi Gratis + badge di hero"
+    }
+  ],
+  "checks": [
+    {
+      "name": "node --check app.js",
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "warung.json valid + lengkap",
+      "ok": true,
+      "detail": "Warung Kopi Senja, 2 item menu, WA 6281234567890"
+    },
+    {
+      "name": "HTTP 200 (/, /warung.json, /styles.css, /app.js)",
+      "ok": true,
+      "detail": "/=200, /warung.json=200, /styles.css=200, /app.js=200"
+    },
+    {
+      "name": "konten warung.json terisi",
+      "ok": true,
+      "detail": "Warung Kopi Senja"
+    }
+  ],
+  "notes": [
+    "Mode dry-run: situs dibangun dari template + parser prompt (tanpa Cline).",
+    "Nama warung diambil dari prompt: \"Warung Kopi Senja\".",
+    "Nomor WhatsApp masih PLACEHOLDER (6281234567890) — ganti dengan nomor asli pemilik warung."
+  ],
+  "source": "orchestrator/build-warung.mjs"
+}

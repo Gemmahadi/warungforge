@@ -1,0 +1,127 @@
+id: warung-ingest
+namespace: warungforge
+description: |
+  WarungForge Ingest: simulasikan + kumpulkan data analitik harian untuk 3 warung
+  contoh (kunjungan per halaman, bounce, klik WhatsApp, pesanan) dan simpan ke
+  data/analytics/<warung>.json. Generator di-seed tanggal+warung sehingga
+  eksekusi ulang di tanggal yang sama menghasilkan angka yang SAMA (idempotent)
+  — angka yang diringkas flow warung-decide selalu cocok dengan file sumbernya.
+  Data ini contoh realistis untuk demo hackathon, dibuat 8 Des 2026.
+
+inputs:
+  - id: date
+    type: STRING
+    defaults: "2026-12-08"
+    description: "Tanggal analitik yang dibuat (YYYY-MM-DD)"
+  - id: warung_id
+    type: STRING
+    defaults: all
+    description: "ID warung, atau 'all' untuk ketiganya"
+  - id: repo_dir
+    type: STRING
+    defaults: /home/hatch/workspace/prize-runs/ai-agents-assemble/repo
+    description: "Path absolut repo WarungForge di mesin ini"
+
+tasks:
+  - id: generate_analytics
+    type: io.kestra.plugin.scripts.shell.Commands
+    description: "Bangun 1 baris analitik harian per warung (seeded, idempotent) dan gabungkan ke file 7-hari terakhir."
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    env:
+      INGEST_DATE: "{{ inputs.date }}"
+      WARUNG_ID: "{{ inputs.warung_id }}"
+      REPO_DIR: "{{ inputs.repo_dir }}"
+    commands:
+      - |
+        python3 - <<'PYEOF'
+        import json, os, random, hashlib
+        date = os.environ["INGEST_DATE"]
+        only = os.environ["WARUNG_ID"]
+        repo = os.environ["REPO_DIR"]
+        # profil yang SAMA dengan generator awal data/analytics/*.json (8 Des 2026)
+        WARUNGS = {
+          "kopi-gambir":  {"name": "Warung Kopi Gambir", "city": "Jakarta Pusat", "base": 142, "trend": 1.06},
+          "soto-tebet":   {"name": "Warung Soto Tebet",  "city": "Jakarta Selatan", "base": 118, "trend": 1.04},
+          "bakso-cikini": {"name": "Warung Bakso Cikini", "city": "Jakarta Pusat", "base": 165, "trend": 1.08},
+        }
+        targets = [only] if only != "all" else list(WARUNGS)
+        import datetime as dt
+        d0 = dt.date(2026, 12, 1)
+        d = dt.date.fromisoformat(date)
+        idx = (d - d0).days  # indeks tren sejak 1 Des
+        summary = {}
+        for wid in targets:
+            cfg = WARUNGS[wid]
+            seed = int(hashlib.md5((date + wid).encode()).hexdigest()[:8], 16)
+            rng = random.Random(seed)
+            weekend = 1.35 if d.weekday() >= 5 else 1.0
+            visits = int(round(cfg["base"] * (cfg["trend"] ** idx) * weekend * rng.uniform(0.92, 1.08)))
+            uniq = int(round(visits * rng.uniform(0.78, 0.86)))
+            if wid == "kopi-gambir":
+                pv = {"beranda": int(round(visits * rng.uniform(0.75, 0.9))),
+                      "menu": int(round(visits * rng.uniform(1.15, 1.35))),
+                      "promo": int(round(visits * rng.uniform(0.18, 0.28))),
+                      "kontak": int(round(visits * rng.uniform(0.10, 0.16)))}
+                wa = int(round(visits * rng.uniform(0.028, 0.036)))
+                bounce = round(rng.uniform(62, 71), 1); sess = int(rng.uniform(48, 66))
+                top = ["kopi tubruk gambir", "warung kopi jakarta pusat", "kopi murah gambir"]
+            elif wid == "soto-tebet":
+                if d.isoformat() in ("2026-12-03", "2026-12-06"):
+                    visits = int(round(visits * 1.28))
+                pv = {"beranda": int(round(visits * rng.uniform(0.8, 0.95))),
+                      "menu": int(round(visits * rng.uniform(0.95, 1.15))),
+                      "promo": int(round(visits * rng.uniform(0.3, 0.45))),
+                      "kontak": int(round(visits * rng.uniform(0.12, 0.2)))}
+                wa = int(round(visits * rng.uniform(0.055, 0.075)))
+                bounce = round(rng.uniform(48, 58), 1); sess = int(rng.uniform(70, 95))
+                top = ["soto ayam tebet", "soto betawi", "warung soto hujan"]
+            else:
+                pv = {"beranda": int(round(visits * rng.uniform(0.7, 0.85))),
+                      "menu": int(round(visits * rng.uniform(1.0, 1.2))),
+                      "promo": int(round(visits * rng.uniform(0.35, 0.5)) * (1 + 0.12 * idx)),
+                      "kontak": int(round(visits * rng.uniform(0.1, 0.15)))}
+                wa = int(round(visits * rng.uniform(0.045, 0.06)))
+                bounce = round(rng.uniform(44, 54), 1); sess = int(rng.uniform(65, 85))
+                top = ["bakso cikini", "es teh manis", "bakso urat"]
+            rec = {"date": date, "visits": visits, "unique_visitors": uniq,
+                   "pageviews": pv, "pageviews_total": sum(pv.values()),
+                   "whatsapp_clicks": wa,
+                   "whatsapp_click_rate_pct": round(100 * wa / visits, 2),
+                   "orders_via_whatsapp": int(round(wa * rng.uniform(0.55, 0.7))),
+                   "bounce_rate_pct": bounce, "avg_session_seconds": sess,
+                   "top_search_terms": top}
+            path = os.path.join(repo, "data", "analytics", wid + ".json")
+            data = json.load(open(path))
+            data["daily"] = [x for x in data["daily"] if x["date"] != date] + [rec]
+            data["daily"].sort(key=lambda x: x["date"])
+            data["daily"] = data["daily"][-7:]
+            days = data["daily"]
+            totals = {"visits": sum(x["visits"] for x in days),
+                      "unique_visitors": sum(x["unique_visitors"] for x in days),
+                      "pageviews_total": sum(x["pageviews_total"] for x in days),
+                      "whatsapp_clicks": sum(x["whatsapp_clicks"] for x in days),
+                      "orders_via_whatsapp": sum(x["orders_via_whatsapp"] for x in days),
+                      "avg_bounce_rate_pct": round(sum(x["bounce_rate_pct"] for x in days) / len(days), 1),
+                      "avg_session_seconds": round(sum(x["avg_session_seconds"] for x in days) / len(days), 1)}
+            totals["whatsapp_click_rate_pct"] = round(100 * totals["whatsapp_clicks"] / totals["visits"], 2)
+            data["totals_7d"] = totals
+            data["period"] = {"from": days[0]["date"], "to": days[-1]["date"], "days": len(days)}
+            json.dump(data, open(path, "w"), indent=2, ensure_ascii=False)
+            summary[wid] = {"date": date, "visits": visits,
+                            "whatsapp_click_rate_pct": rec["whatsapp_click_rate_pct"],
+                            "bounce_rate_pct": bounce, "file": path}
+            print("INGEST %s %s: visits=%d wa=%.2f%% bounce=%.1f%%" % (wid, date, visits, rec["whatsapp_click_rate_pct"], bounce))
+        print("::" + json.dumps({"outputs": {"summary": json.dumps(summary, ensure_ascii=False)}}, ensure_ascii=False) + "::")
+        PYEOF
+
+  - id: log_ingest
+    type: io.kestra.plugin.core.log.Log
+    message: "Ingest {{ inputs.date }} selesai untuk {{ inputs.warung_id }}: {{ outputs['generate_analytics']['vars']['summary'] }}"
+
+triggers:
+  - id: daily
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 6 * * *"
+    timezone: Asia/Jakarta
+    description: "Kumpulkan analitik harian tiap pagi 06:00 WIB, sejam sebelum flow decide jalan."

@@ -1,0 +1,46 @@
+{
+  "schema_version": "warungforge.decision/v1",
+  "warung_id": "kopi-gambir",
+  "warung_name": "Warung Kopi Gambir",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T00:32:43.735888Z",
+  "execution_id": "3WDTmvGuvCYRyPrXzCtCmh",
+  "flow": "warungforge.warung-decide",
+  "model": "qwen2.5-coder:3b (Ollama lokal, http://127.0.0.1:11434, tanpa API key)",
+  "weather_source": "live-bmkg",
+  "action": "tambah_banner_promo_hujan",
+  "action_title": "Tambahkan Banner Promo Hujan",
+  "reason": "Hujan mungkin mengurangi kunjungan dan pembelian, jadi menambahkan banner promo hujan dapat meningkatkan penjualan.",
+  "confidence": 0.8,
+  "expected_impact": "Menambahkan banner promo hujan dapat meningkatkan penjualan sekitar 10%.",
+  "evidence_notes": "Cuaca BMKG LIVE menunjukkan 18 slot hujan 22 slot 3-jam ke depan.",
+  "evidence": {
+    "analytics_7d": {
+      "visits": 1381,
+      "unique_visitors": 1138,
+      "pageviews_total": 3339,
+      "whatsapp_clicks": 45,
+      "whatsapp_click_rate_pct": 3.26,
+      "orders_via_whatsapp": 26,
+      "avg_bounce_rate_pct": 64.9,
+      "avg_session_seconds": 61.3,
+      "period": {
+        "from": "2026-12-02",
+        "to": "2026-12-08",
+        "days": 7
+      }
+    },
+    "prices": {
+      "kopi_robusta_biji_rp_per_kg": 92000,
+      "kopi_robusta_change_7d_pct": 4.2,
+      "as_of": "2026-12-08",
+      "source_note": "snapshot contoh ? lihat data/prices/bahan-pokok-2026-12-08.json"
+    },
+    "weather": {
+      "source": "live-bmkg",
+      "endpoint": "https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=31.71.01.1001"
+    }
+  },
+  "status": "proposed",
+  "next_step": "Orkestrator (Cline CLI) membangun aksi ini sebagai PR ke web app warung."
+}

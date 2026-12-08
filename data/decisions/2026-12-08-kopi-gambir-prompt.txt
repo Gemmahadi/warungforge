@@ -1,0 +1,11 @@
+Kamu analis produk WarungForge untuk warung 'Warung Kopi Gambir' (kopi-gambir, Jakarta Pusat).
+TUGAS: dari 3 sumber di bawah, putuskan SATU aksi konkret berikutnya untuk website warung ini.
+Jawab HANYA dengan satu objek JSON: {"action": "kode_snake_case", "action_title": "judul singkat", "reason": "alasan 1-2 kalimat pakai angka", "confidence": 0.0-1.0, "expected_impact": "dampak yang diharapkan", "evidence_notes": "angka kunci yang dipakai"}.
+
+1) ANALITIK 7 HARI (2026-12-02 s.d. 2026-12-08): total kunjungan 1381, pengunjung unik 1138, pageview 3339, klik WhatsApp 45 (3.26% dari kunjungan), pesanan via WhatsApp 26, bounce rata-rata 64.9%, sesi rata-rata 61 detik. Hari terakhir 2026-12-08: kunjungan 215, klik WhatsApp 8, bounce 66.7%. Halaman terbanyak: menu (286 view), lalu beranda (164 view).
+
+2) Cuaca BMKG LIVE (Gambir, Kota Adm. Jakarta Pusat): 22 slot 3-jam ke depan, suhu 25-30 C, 18 slot hujan (maks 1.7 mm/3jam), deskripsi dominan: Berawan. Contoh slot: 2026-12-08 07:00:00 Berawan 26 C.
+
+3) HARGA BAHAN POKOK (2026-12-08, Pasar tradisional DKI Jakarta (acuan)): kopi robusta Rp 92000/kg (naik 4.2%/7 hari), cabai merah Rp 42000/kg (-6.5%/7 hari). Harga hanya konteks biaya ? JANGAN putuskan menaikkan harga; putuskan FITUR website.
+
+PILIH SATU aksi yang paling berdampak, contoh: tambah_tombol_whatsapp_menu, tambah_banner_promo_hujan, tambah_menu_es, tambah_banner_promo_panas, perbaiki_halaman_menu. Confidence jujur (0.5-0.9).

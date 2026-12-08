@@ -1,0 +1,178 @@
+{
+  "warung_id": "kopi-gambir",
+  "warung_name": "Warung Kopi Gambir",
+  "city": "Jakarta Pusat",
+  "site": "https://kopi-gambir.warungforge.dev",
+  "period": {
+    "from": "2026-12-02",
+    "to": "2026-12-08",
+    "days": 7
+  },
+  "source": "warungforge analytics (simulasi realistis — data contoh untuk demo hackathon, dibuat 8 Des 2026)",
+  "daily": [
+    {
+      "date": "2026-12-02",
+      "visits": 153,
+      "unique_visitors": 126,
+      "pageviews": {
+        "beranda": 128,
+        "menu": 189,
+        "promo": 37,
+        "kontak": 19
+      },
+      "pageviews_total": 373,
+      "whatsapp_clicks": 4,
+      "whatsapp_click_rate_pct": 2.61,
+      "orders_via_whatsapp": 2,
+      "bounce_rate_pct": 63.9,
+      "avg_session_seconds": 50,
+      "top_search_terms": [
+        "kopi tubruk gambir",
+        "warung kopi jakarta pusat",
+        "kopi murah gambir"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "visits": 168,
+      "unique_visitors": 132,
+      "pageviews": {
+        "beranda": 141,
+        "menu": 219,
+        "promo": 41,
+        "kontak": 17
+      },
+      "pageviews_total": 418,
+      "whatsapp_clicks": 5,
+      "whatsapp_click_rate_pct": 2.98,
+      "orders_via_whatsapp": 3,
+      "bounce_rate_pct": 65.1,
+      "avg_session_seconds": 61,
+      "top_search_terms": [
+        "kopi tubruk gambir",
+        "warung kopi jakarta pusat",
+        "kopi murah gambir"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "visits": 158,
+      "unique_visitors": 125,
+      "pageviews": {
+        "beranda": 124,
+        "menu": 195,
+        "promo": 43,
+        "kontak": 22
+      },
+      "pageviews_total": 384,
+      "whatsapp_clicks": 6,
+      "whatsapp_click_rate_pct": 3.8,
+      "orders_via_whatsapp": 3,
+      "bounce_rate_pct": 64.9,
+      "avg_session_seconds": 65,
+      "top_search_terms": [
+        "kopi tubruk gambir",
+        "warung kopi jakarta pusat",
+        "kopi murah gambir"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "visits": 233,
+      "unique_visitors": 195,
+      "pageviews": {
+        "beranda": 175,
+        "menu": 271,
+        "promo": 49,
+        "kontak": 26
+      },
+      "pageviews_total": 521,
+      "whatsapp_clicks": 8,
+      "whatsapp_click_rate_pct": 3.43,
+      "orders_via_whatsapp": 5,
+      "bounce_rate_pct": 63.5,
+      "avg_session_seconds": 64,
+      "top_search_terms": [
+        "kopi tubruk gambir",
+        "warung kopi jakarta pusat",
+        "kopi murah gambir"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "visits": 253,
+      "unique_visitors": 214,
+      "pageviews": {
+        "beranda": 212,
+        "menu": 302,
+        "promo": 54,
+        "kontak": 28
+      },
+      "pageviews_total": 596,
+      "whatsapp_clicks": 8,
+      "whatsapp_click_rate_pct": 3.16,
+      "orders_via_whatsapp": 5,
+      "bounce_rate_pct": 67.3,
+      "avg_session_seconds": 61,
+      "top_search_terms": [
+        "kopi tubruk gambir",
+        "warung kopi jakarta pusat",
+        "kopi murah gambir"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "visits": 201,
+      "unique_visitors": 166,
+      "pageviews": {
+        "beranda": 166,
+        "menu": 262,
+        "promo": 49,
+        "kontak": 28
+      },
+      "pageviews_total": 505,
+      "whatsapp_clicks": 6,
+      "whatsapp_click_rate_pct": 2.99,
+      "orders_via_whatsapp": 3,
+      "bounce_rate_pct": 63.2,
+      "avg_session_seconds": 65,
+      "top_search_terms": [
+        "kopi tubruk gambir",
+        "warung kopi jakarta pusat",
+        "kopi murah gambir"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "visits": 215,
+      "unique_visitors": 180,
+      "pageviews": {
+        "beranda": 164,
+        "menu": 286,
+        "promo": 59,
+        "kontak": 33
+      },
+      "pageviews_total": 542,
+      "whatsapp_clicks": 8,
+      "whatsapp_click_rate_pct": 3.72,
+      "orders_via_whatsapp": 5,
+      "bounce_rate_pct": 66.7,
+      "avg_session_seconds": 63,
+      "top_search_terms": [
+        "kopi tubruk gambir",
+        "warung kopi jakarta pusat",
+        "kopi murah gambir"
+      ]
+    }
+  ],
+  "totals_7d": {
+    "visits": 1381,
+    "unique_visitors": 1138,
+    "pageviews_total": 3339,
+    "whatsapp_clicks": 45,
+    "orders_via_whatsapp": 26,
+    "avg_bounce_rate_pct": 64.9,
+    "avg_session_seconds": 61.3,
+    "whatsapp_click_rate_pct": 3.26
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "warung_id": "soto-tebet",
+  "warung_name": "Warung Soto Tebet",
+  "city": "Jakarta Selatan",
+  "site": "https://soto-tebet.warungforge.dev",
+  "period": {
+    "from": "2026-12-02",
+    "to": "2026-12-08",
+    "days": 7
+  },
+  "source": "warungforge analytics (simulasi realistis — data contoh untuk demo hackathon, dibuat 8 Des 2026)",
+  "daily": [
+    {
+      "date": "2026-12-02",
+      "visits": 131,
+      "unique_visitors": 103,
+      "pageviews": {
+        "beranda": 113,
+        "menu": 128,
+        "promo": 39,
+        "kontak": 17
+      },
+      "pageviews_total": 297,
+      "whatsapp_clicks": 9,
+      "whatsapp_click_rate_pct": 6.87,
+      "orders_via_whatsapp": 6,
+      "bounce_rate_pct": 51.3,
+      "avg_session_seconds": 85,
+      "top_search_terms": [
+        "soto ayam tebet",
+        "soto betawi",
+        "warung soto hujan"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "visits": 164,
+      "unique_visitors": 101,
+      "pageviews": {
+        "beranda": 151,
+        "menu": 157,
+        "promo": 63,
+        "kontak": 28
+      },
+      "pageviews_total": 399,
+      "whatsapp_clicks": 10,
+      "whatsapp_click_rate_pct": 6.1,
+      "orders_via_whatsapp": 6,
+      "bounce_rate_pct": 50.3,
+      "avg_session_seconds": 74,
+      "top_search_terms": [
+        "soto ayam tebet",
+        "soto betawi",
+        "warung soto hujan"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "visits": 135,
+      "unique_visitors": 106,
+      "pageviews": {
+        "beranda": 110,
+        "menu": 143,
+        "promo": 44,
+        "kontak": 25
+      },
+      "pageviews_total": 322,
+      "whatsapp_clicks": 8,
+      "whatsapp_click_rate_pct": 5.93,
+      "orders_via_whatsapp": 5,
+      "bounce_rate_pct": 51.6,
+      "avg_session_seconds": 76,
+      "top_search_terms": [
+        "soto ayam tebet",
+        "soto betawi",
+        "warung soto hujan"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "visits": 197,
+      "unique_visitors": 163,
+      "pageviews": {
+        "beranda": 179,
+        "menu": 194,
+        "promo": 77,
+        "kontak": 34
+      },
+      "pageviews_total": 484,
+      "whatsapp_clicks": 12,
+      "whatsapp_click_rate_pct": 6.09,
+      "orders_via_whatsapp": 8,
+      "bounce_rate_pct": 55.0,
+      "avg_session_seconds": 79,
+      "top_search_terms": [
+        "soto ayam tebet",
+        "soto betawi",
+        "warung soto hujan"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "visits": 236,
+      "unique_visitors": 148,
+      "pageviews": {
+        "beranda": 206,
+        "menu": 260,
+        "promo": 105,
+        "kontak": 41
+      },
+      "pageviews_total": 612,
+      "whatsapp_clicks": 13,
+      "whatsapp_click_rate_pct": 5.51,
+      "orders_via_whatsapp": 9,
+      "bounce_rate_pct": 50.0,
+      "avg_session_seconds": 90,
+      "top_search_terms": [
+        "soto ayam tebet",
+        "soto betawi",
+        "warung soto hujan"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "visits": 143,
+      "unique_visitors": 115,
+      "pageviews": {
+        "beranda": 126,
+        "menu": 141,
+        "promo": 62,
+        "kontak": 25
+      },
+      "pageviews_total": 354,
+      "whatsapp_clicks": 9,
+      "whatsapp_click_rate_pct": 6.29,
+      "orders_via_whatsapp": 6,
+      "bounce_rate_pct": 57.9,
+      "avg_session_seconds": 91,
+      "top_search_terms": [
+        "soto ayam tebet",
+        "soto betawi",
+        "warung soto hujan"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "visits": 156,
+      "unique_visitors": 132,
+      "pageviews": {
+        "beranda": 130,
+        "menu": 163,
+        "promo": 57,
+        "kontak": 21
+      },
+      "pageviews_total": 371,
+      "whatsapp_clicks": 11,
+      "whatsapp_click_rate_pct": 7.05,
+      "orders_via_whatsapp": 6,
+      "bounce_rate_pct": 50.8,
+      "avg_session_seconds": 80,
+      "top_search_terms": [
+        "soto ayam tebet",
+        "soto betawi",
+        "warung soto hujan"
+      ]
+    }
+  ],
+  "totals_7d": {
+    "visits": 1162,
+    "unique_visitors": 868,
+    "pageviews_total": 2839,
+    "whatsapp_clicks": 72,
+    "orders_via_whatsapp": 46,
+    "avg_bounce_rate_pct": 52.4,
+    "avg_session_seconds": 82.1,
+    "whatsapp_click_rate_pct": 6.2
+  }
+}

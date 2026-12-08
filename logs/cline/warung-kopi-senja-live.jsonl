@@ -1,0 +1,3 @@
+{"ts":"2026-12-07T23:29:29.294Z","slug":"warung-kopi-senja-live","event":"start","message":"Build dimulai: warung-kopi-senja-live (mode live)","prompt":"Warung Kopi Senja — kopi tubruk, pisang goreng, wifi gratis, buka 07:00–22:00, pesan via WhatsApp"}
+{"ts":"2026-12-07T23:29:29.348Z","slug":"warung-kopi-senja-live","event":"ollama_probe","message":"Ollama hidup di http://127.0.0.1:11434","alive":true}
+{"ts":"2026-12-07T23:29:29.352Z","slug":"warung-kopi-senja-live","event":"cline_start","message":"Cline live dimulai (model qwen2.5-coder:3b, timeout 1800 dtk)"}

@@ -1,0 +1,37 @@
+{
+  "name": "Warung Kopi Senja",
+  "tagline": "Kopi Senja — hangat, murah, bikin betah.",
+  "about": "Warung Kopi Senja adalah warung keluarga — tempat nongkrong warga sekitar. Menu dibuat dadakan, harga tetap harga warung.",
+  "hours": "07:00–22:00",
+  "hoursDetail": "Senin–Minggu<br>07:00–22:00 WIB",
+  "address": "Jl. Raya No. 1, Indonesia",
+  "whatsapp": "6281234567890",
+  "facilities": [
+    "Wifi Gratis"
+  ],
+  "menu": [
+    {
+      "category": "Kopi",
+      "items": [
+        {
+          "name": "Kopi Tubruk",
+          "price": 8000,
+          "desc": "Kopi robusta diseduh manual, gula terpisah.",
+          "tag": "Paling Laris"
+        }
+      ]
+    },
+    {
+      "category": "Camilan",
+      "items": [
+        {
+          "name": "Pisang Goreng",
+          "price": 5000,
+          "desc": "Pisang raja digoreng dadakan, taburan gula.",
+          "tag": "Digoreng Dadakan"
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-07"
+}

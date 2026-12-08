@@ -1,0 +1,63 @@
+/* WarungForge dashboard — vanilla CSS, palet "Senja Warung" (sama dengan template situs). */
+:root {
+  --coklat: #2b1a12; --coklat-2: #3e2723; --amber: #d97706; --amber-2: #b45309;
+  --krem: #fbf3e4; --krem-2: #f3e5cd; --tinta: #292019; --abu: #6b5d4f;
+  --wa: #25d366; --kartu: #fffdf7; --radius: 16px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--krem); color: var(--tinta); line-height: 1.6; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--coklat); line-height: 1.25; }
+a { color: var(--amber-2); }
+code { background: var(--krem-2); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+main { max-width: 920px; margin: 0 auto; padding: 0 20px 48px; }
+
+.hero { background: linear-gradient(160deg, var(--coklat), #4a2c14 55%, #7c2d12); color: #fdf6e3; margin: 0 -20px; padding: 48px 20px 36px; text-align: center; }
+.eyebrow { letter-spacing: .15em; text-transform: uppercase; font-size: 13px; color: #fbbf24; margin: 0 0 10px; }
+.hero h1 { color: #fff7e6; font-size: clamp(30px, 6vw, 46px); margin: 0 0 10px; }
+.subtitle { color: #fde9c8; max-width: 640px; margin: 0 auto 24px; font-size: 17px; }
+.stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.stat { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 10px 18px; display: flex; flex-direction: column; }
+.stat strong { font-size: 26px; color: #fbbf24; }
+.stat span { font-size: 13px; }
+.source-note { font-size: 12px; color: #d6c9a8; margin-top: 18px; }
+
+section { margin-top: 40px; }
+section h2 { font-size: 26px; margin: 0 0 6px; }
+.hint { color: var(--abu); font-size: 15px; margin: 0 0 14px; }
+.empty { color: var(--abu); }
+
+form.build { background: var(--kartu); border: 1px solid #eadfc6; border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+form.build label { font-weight: 700; font-size: 14px; }
+form.build textarea, form.build input, form.build select { width: 100%; padding: 12px 14px; font-size: 16px; border: 2px solid #e5d3ae; border-radius: 12px; font-family: inherit; }
+form.build textarea:focus, form.build input:focus { border-color: var(--amber); outline: none; }
+.form-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .form-row { grid-template-columns: 2fr 1fr; } }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 15px; border: none; cursor: pointer; background: var(--amber); color: #fff; }
+.btn:hover { background: var(--amber-2); }
+.btn.ghost { background: transparent; color: var(--amber-2); border: 2px solid var(--amber); }
+.btn:disabled { opacity: .55; cursor: wait; }
+.form-status { font-size: 14px; padding: 10px 14px; border-radius: 10px; background: var(--krem-2); }
+.form-status.error { background: #fee2e2; color: #991b1b; }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--kartu); border: 1px solid #eadfc6; border-radius: var(--radius); padding: 18px; }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.card-top h3 { margin: 0; font-size: 20px; }
+.meta { color: var(--abu); font-size: 14px; margin: 8px 0 14px; }
+.card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #e5e7eb; color: #374151; white-space: nowrap; }
+.badge.ok { background: #dcfce7; color: #166534; }
+.badge.bad { background: #fee2e2; color: #991b1b; }
+
+.decision { background: var(--kartu); border: 1px solid #eadfc6; border-left: 5px solid var(--amber); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+.decision-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.decision .prompt { color: var(--abu); font-style: italic; margin: 8px 0; }
+.decision ul { margin: 6px 0 0; padding-left: 20px; }
+.decision li { margin-bottom: 4px; }
+
+details.log { background: #1c1917; color: #e7e5e4; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+details.log summary { cursor: pointer; font-weight: 700; }
+details.log pre { white-space: pre-wrap; word-break: break-word; font-size: 12.5px; max-height: 320px; overflow: auto; }
+
+footer { margin-top: 48px; text-align: center; color: var(--abu); font-size: 14px; border-top: 1px solid #eadfc6; padding-top: 20px; }

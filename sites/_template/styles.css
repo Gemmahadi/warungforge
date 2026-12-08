@@ -1,0 +1,111 @@
+/* WarungForge template — palet "Senja Warung": coklat tua, krem, amber, hijau WA.
+   Tanpa dependensi eksternal: font sistem + CSS murni, mobile-first. */
+:root {
+  --coklat: #2b1a12;
+  --coklat-2: #3e2723;
+  --amber: #d97706;
+  --amber-2: #b45309;
+  --krem: #fbf3e4;
+  --krem-2: #f3e5cd;
+  --tinta: #292019;
+  --abu: #6b5d4f;
+  --wa: #25d366;
+  --wa-dark: #128c7e;
+  --kartu: #fffdf7;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--krem);
+  color: var(--tinta);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--coklat); line-height: 1.2; }
+a { color: var(--amber-2); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, var(--coklat) 0%, #4a2c14 55%, #7c2d12 100%);
+  color: #fdf6e3;
+  padding: 56px 20px 48px;
+  overflow: hidden;
+}
+.hero-pattern {
+  position: absolute; inset: 0; opacity: .14; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, #fbbf24 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, #fbbf24 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 80%, #fbbf24 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 85% 15%, #fbbf24 0 2px, transparent 3px);
+  background-size: 180px 180px, 220px 220px, 160px 160px, 260px 260px;
+}
+.hero-inner { position: relative; max-width: 760px; margin: 0 auto; text-align: center; }
+.hero-eyebrow { letter-spacing: .18em; text-transform: uppercase; font-size: 13px; color: #fbbf24; margin: 0 0 10px; }
+.hero h1 { color: #fff7e6; font-size: clamp(38px, 8vw, 64px); margin: 0 0 8px; }
+.hero-tagline { font-size: clamp(16px, 3.4vw, 20px); color: #fde9c8; margin: 0 0 24px; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 13px 22px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; font-size: 16px;
+}
+.btn-wa { background: var(--wa); color: #06281a; }
+.btn-wa:hover { background: #1eb856; }
+.btn-menu { background: transparent; color: #ffe9b8; border: 2px solid #fbbf24; }
+.btn-menu:hover { background: rgba(251,191,36,.15); }
+.hero-meta { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-size: 14px; }
+.hero-meta span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; }
+.open-badge { background: #166534 !important; border-color: #22c55e !important; font-weight: 700; }
+.open-badge.closed { background: #7f1d1d !important; border-color: #ef4444 !important; }
+
+/* ---------- Layout ---------- */
+main { max-width: 880px; margin: 0 auto; padding: 8px 20px 40px; }
+section { margin-top: 40px; }
+section h2 { font-size: 30px; margin: 0 0 8px; }
+.about p { font-size: 17px; }
+.facilities { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.facilities li { background: var(--krem-2); border: 1px solid #e5d3ae; padding: 7px 14px; border-radius: 999px; font-size: 14px; }
+.menu-note { color: var(--abu); margin: 0 0 16px; }
+.menu-search input {
+  width: 100%; padding: 13px 16px; font-size: 16px; border-radius: 12px;
+  border: 2px solid #e5d3ae; background: #fff; outline: none;
+}
+.menu-search input:focus { border-color: var(--amber); }
+.menu-cat { margin-top: 28px; }
+.menu-cat h3 { font-size: 22px; border-bottom: 3px solid var(--amber); display: inline-block; padding-bottom: 4px; margin: 0 0 14px; }
+.menu-items { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .menu-items { grid-template-columns: 1fr 1fr; } }
+.menu-item {
+  background: var(--kartu); border: 1px solid #eadfc6; border-radius: var(--radius);
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
+  box-shadow: 0 1px 3px rgba(43,26,18,.06);
+}
+.menu-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.menu-item-name { font-weight: 700; font-size: 17px; }
+.menu-item-price { font-weight: 800; color: var(--amber-2); white-space: nowrap; font-size: 17px; }
+.menu-item-desc { color: var(--abu); font-size: 14px; margin: 0; }
+.tag {
+  align-self: flex-start; background: #fef3c7; color: #92400e; font-size: 12px;
+  font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-top: 4px;
+}
+.menu-empty { color: var(--abu); padding: 24px 0; text-align: center; }
+
+/* ---------- Info cards ---------- */
+.info { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .info { grid-template-columns: 1fr 1fr 1fr; } }
+.info-card { background: var(--coklat-2); color: #fde9c8; border-radius: var(--radius); padding: 20px; }
+.info-card h3 { color: #fbbf24; margin: 0 0 6px; font-size: 19px; }
+.info-card p { margin: 0; }
+.info-card a { color: #86efac; font-weight: 700; }
+
+footer { text-align: center; color: var(--abu); font-size: 14px; padding: 8px 20px 32px; }
+.footer-note { font-size: 13px; }
+.wa-float {
+  position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px;
+  background: var(--wa); border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 28px; text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 10;
+}

@@ -1,0 +1,21 @@
+# BUILD-REPORT — warung-kopi-senja
+
+- Waktu: 2026-12-07T23:33:28.435Z (8/12/2026, 06.33.28 WIB)
+- Mode: dry-run
+- Prompt: "Warung Kopi Senja — kopi tubruk, pisang goreng, wifi gratis, buka 07:00–22:00, pesan via WhatsApp"
+- Iterasi verifikasi: 1 (maks 3)
+- Status: HIJAU
+- File dibuat:
+  - app.js (5582 B)
+  - index.html (2839 B)
+  - styles.css (5388 B)
+  - warung.json (959 B)
+- Bukti verifikasi:
+  - [OK] node --check app.js — OK
+  - [OK] warung.json valid + lengkap — Warung Kopi Senja, 2 item menu, WA 6281234567890
+  - [OK] HTTP 200 (/, /warung.json, /styles.css, /app.js) — /=200, /warung.json=200, /styles.css=200, /app.js=200
+  - [OK] konten warung.json terisi — Warung Kopi Senja
+- Catatan:
+  - Mode dry-run: situs dibangun dari template + parser prompt (tanpa Cline).
+  - Nama warung diambil dari prompt: "Warung Kopi Senja".
+  - Nomor WhatsApp masih PLACEHOLDER (6281234567890) — ganti dengan nomor asli pemilik warung.

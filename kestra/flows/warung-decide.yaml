@@ -1,0 +1,271 @@
+id: warung-decide
+namespace: warungforge
+description: |
+  WarungForge Sense → Decide (track Wakanda Data $4.000).
+  Tiap eksekusi: (1) ambil cuaca LIVE dari BMKG, (2) baca analitik kunjungan
+  warung + harga bahan pokok dari file data, (3) Kestra AIAgent (Ollama lokal,
+  model qwen2.5-coder:3b, tanpa API key) meringkas ketiganya dan MEMUTUSKAN
+  SATU aksi konkret berikutnya untuk web app warung, (4) tulis keputusan ke
+  data/decisions/<tanggal>-<warung>.json dalam skema warungforge.decision/v1
+  yang dibaca dashboard Builder A.
+
+inputs:
+  - id: warung_id
+    type: STRING
+    defaults: kopi-gambir
+    description: "ID warung: kopi-gambir | soto-tebet | bakso-cikini"
+  - id: date
+    type: STRING
+    defaults: "2026-12-08"
+    description: "Tanggal keputusan (YYYY-MM-DD)"
+  - id: repo_dir
+    type: STRING
+    defaults: /home/hatch/workspace/prize-runs/ai-agents-assemble/repo
+    description: "Path absolut repo WarungForge di mesin ini"
+
+variables:
+  analytics_file: "{{ inputs.repo_dir }}/data/analytics/{{ inputs.warung_id }}.json"
+  prices_file: "{{ inputs.repo_dir }}/data/prices/bahan-pokok-2026-12-08.json"
+  weather_live_file: "{{ inputs.repo_dir }}/data/weather/bmkg-live-{{ inputs.date }}.json"
+  weather_snapshot: "{{ inputs.repo_dir }}/data/weather/bmkg-gambir-summary-2026-12-08.json"
+  decision_file: "{{ inputs.repo_dir }}/data/decisions/{{ inputs.date }}-{{ inputs.warung_id }}.json"
+  prompt_file: "{{ inputs.repo_dir }}/data/decisions/{{ inputs.date }}-{{ inputs.warung_id }}-prompt.txt"
+
+tasks:
+  - id: fetch_weather
+    type: io.kestra.plugin.scripts.shell.Commands
+    description: "Ambil prakiraan cuaca LIVE dari API publik BMKG (adm4 31.71.01.1001, Kel. Gambir, Jakarta Pusat). Bila API tidak terjangkau, lanjut dengan snapshot berlabel — flow TIDAK boleh gagal karena cuaca."
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    env:
+      LIVE_FILE: "{{ vars.weather_live_file }}"
+    commands:
+      - |
+        set -e
+        LIVE="$LIVE_FILE"
+        mkdir -p "$(dirname "$LIVE")"
+        if curl -sS -m 25 "https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=31.71.01.1001" -o "$LIVE.tmp" && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$LIVE.tmp"; then
+          mv "$LIVE.tmp" "$LIVE"
+          echo "BMKG live OK -> $LIVE"
+          echo '::{"outputs": {"weather_source": "live-bmkg"}}::'
+        else
+          rm -f "$LIVE.tmp"
+          echo "BMKG tidak terjangkau, pakai snapshot"
+          echo '::{"outputs": {"weather_source": "snapshot-fallback"}}::'
+        fi
+
+  - id: build_prompt
+    type: io.kestra.plugin.scripts.shell.Commands
+    description: "Rangkum 3 sumber (analitik + cuaca + harga) jadi satu prompt ringkas untuk agen. Angka di prompt dibaca langsung dari file sumber, jadi yang diringkas agen = angka file."
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    env:
+      ANALYTICS_FILE: "{{ vars.analytics_file }}"
+      PRICES_FILE: "{{ vars.prices_file }}"
+      WEATHER_LIVE_FILE: "{{ vars.weather_live_file }}"
+      WEATHER_SNAPSHOT: "{{ vars.weather_snapshot }}"
+      WEATHER_SOURCE: "{{ outputs['fetch_weather']['vars']['weather_source'] }}"
+      WARUNG_ID: "{{ inputs.warung_id }}"
+      DECISION_DATE: "{{ inputs.date }}"
+      PROMPT_FILE: "{{ vars.prompt_file }}"
+    commands:
+      - |
+        python3 - <<'PYEOF'
+        import json, os
+        a = json.load(open(os.environ["ANALYTICS_FILE"]))
+        p = json.load(open(os.environ["PRICES_FILE"]))
+        t = a["totals_7d"]; last = a["daily"][-1]
+        pv = sorted(last["pageviews"].items(), key=lambda kv: -kv[1])
+        # --- cuaca: coba file live (skema mentah BMKG), lalu snapshot ringkasan ---
+        wtext = "Cuaca: TIDAK TERSEDIA (BMKG maupun snapshot tidak terbaca)."
+        wsrc = os.environ.get("WEATHER_SOURCE", "unknown")
+        try:
+            raw = json.load(open(os.environ["WEATHER_LIVE_FILE"]))
+            slots = [c for day in raw["data"][0]["cuaca"] for c in day]
+            rainy = [c for c in slots if c.get("tp") and c["tp"] > 0]
+            wtext = ("Cuaca BMKG LIVE (%s, %s): %d slot 3-jam ke depan, suhu %d-%d C, "
+                     "%d slot hujan (maks %.1f mm/3jam), deskripsi dominan: %s. Contoh slot: %s %s %d C."
+                     % (raw["lokasi"]["desa"], raw["lokasi"]["kotkab"], len(slots),
+                        min(c["t"] for c in slots), max(c["t"] for c in slots), len(rainy),
+                        max(c["tp"] for c in slots),
+                        max(set(c["weather_desc"] for c in slots), key=lambda x: sum(1 for c in slots if c["weather_desc"] == x)),
+                        slots[0]["local_datetime"], slots[0]["weather_desc"], slots[0]["t"]))
+        except Exception:
+            try:
+                s = json.load(open(os.environ["WEATHER_SNAPSHOT"]))
+                r = s["ringkasan"]
+                wtext = ("Cuaca BMKG SNAPSHOT %s (%s): suhu %d-%d C, %d dari %d slot hujan, "
+                         "hujan terbesar %.1f mm/3jam, dominan %s."
+                         % (s["fetched_at"], s["lokasi"]["desa"], r["suhu_min_c"], r["suhu_max_c"],
+                            r["slot_hujan_tp_gt_0_mm"], r["slot_3jam_total"], r["hujan_terbesar_mm_per_3jam"],
+                            r["deskripsi_dominan"]))
+            except Exception as e:
+                wtext = "Cuaca: tidak tersedia (%s)." % e
+        kopi = next((x for x in p["items"] if x["item"] == "kopi_robusta_biji"), {})
+        cabai = next((x for x in p["items"] if x["item"] == "cabai_merah"), {})
+        prompt = (
+        "Kamu analis produk WarungForge untuk warung '%s' (%s, %s).\n"
+        "TUGAS: dari 3 sumber di bawah, putuskan SATU aksi konkret berikutnya untuk website warung ini.\n"
+        "Jawab HANYA dengan satu objek JSON: "
+        "{\"action\": \"kode_snake_case\", \"action_title\": \"judul singkat\", \"reason\": \"alasan 1-2 kalimat pakai angka\", "
+        "\"confidence\": 0.0-1.0, \"expected_impact\": \"dampak yang diharapkan\", \"evidence_notes\": \"angka kunci yang dipakai\"}.\n\n"
+        "1) ANALITIK 7 HARI (%s s.d. %s): total kunjungan %d, pengunjung unik %d, pageview %d, klik WhatsApp %d (%.2f%% dari kunjungan), "
+        "pesanan via WhatsApp %d, bounce rata-rata %.1f%%, sesi rata-rata %.0f detik. "
+        "Hari terakhir %s: kunjungan %d, klik WhatsApp %d, bounce %.1f%%. Halaman terbanyak: %s (%d view), lalu %s (%d view).\n\n"
+        "2) %s\n\n"
+        "3) HARGA BAHAN POKOK (%s, %s): kopi robusta Rp %d/kg (naik %.1f%%/7 hari), cabai merah Rp %d/kg (%.1f%%/7 hari). "
+        "Harga hanya konteks biaya — JANGAN putuskan menaikkan harga; putuskan FITUR website.\n\n"
+        "PILIH SATU aksi yang paling berdampak, contoh: tambah_tombol_whatsapp_menu, tambah_banner_promo_hujan, "
+        "tambah_menu_es, tambah_banner_promo_panas, perbaiki_halaman_menu. Confidence jujur (0.5-0.9)."
+        % (a["warung_name"], a["warung_id"], a["city"],
+           a["period"]["from"], a["period"]["to"], t["visits"], t["unique_visitors"], t["pageviews_total"],
+           t["whatsapp_clicks"], t["whatsapp_click_rate_pct"], t["orders_via_whatsapp"],
+           t["avg_bounce_rate_pct"], t["avg_session_seconds"],
+           last["date"], last["visits"], last["whatsapp_clicks"], last["bounce_rate_pct"],
+           pv[0][0], pv[0][1], pv[1][0], pv[1][1],
+           wtext,
+           p["as_of"], p["market"], kopi.get("price", 0), kopi.get("change_7d_pct", 0),
+           cabai.get("price", 0), cabai.get("change_7d_pct", 0)))
+        open(os.environ["PROMPT_FILE"], "w").write(prompt)
+        print("PROMPT BYTES: %d (weather_source=%s)" % (len(prompt), wsrc))
+        print("::" + json.dumps({"outputs": {"prompt": prompt}}, ensure_ascii=False) + "::")
+        PYEOF
+
+  - id: decide
+    type: io.kestra.plugin.ai.agent.AIAgent
+    description: "Agen AI (Ollama lokal qwen2.5-coder:3b, tanpa API key) meringkas 3 sumber dan memutuskan SATU aksi berikutnya."
+    provider:
+      type: io.kestra.plugin.ai.provider.Ollama
+      endpoint: http://127.0.0.1:11434
+      modelName: qwen2.5-coder:3b
+    systemMessage: |
+      Kamu analis produk UMKM Indonesia. Kamu hanya menjawab dengan satu objek JSON valid, tanpa teks lain, tanpa markdown fence.
+    prompt: "{{ outputs['build_prompt']['vars']['prompt'] }}"
+    configuration:
+      temperature: 0.2
+      maxToken: 768
+      responseFormat:
+        type: JSON
+        jsonSchema:
+          type: object
+          properties:
+            action:
+              type: string
+            action_title:
+              type: string
+            reason:
+              type: string
+            confidence:
+              type: number
+            expected_impact:
+              type: string
+            evidence_notes:
+              type: string
+          required: ["action", "action_title", "reason", "confidence", "expected_impact"]
+    # responseFormat JSON WAJIB dipertahankan: tanpanya, model di CPU 1,5 core
+    # meracau sampai 1024 token dan menabrak timeout 10 menit (terbukti di
+    # eksekusi 6yb9yuidWe8XvpN0KxWgBq: attempt 1 FAILED setelah PT10M).
+    # Dengan responseFormat, output kembali sebagai `jsonOutput` (map) dalam
+    # 163 token / 143 detik (eksekusi 1sSzjpID3kFEzGE5EMlJYd) — dan TIDAK ADA
+    # `textOutput`, jadi save_decision membaca field jsonOutput satu per satu.
+    retry:
+      type: exponential
+      maxAttempts: 2
+      interval: PT30S
+      maxInterval: PT2M
+      warningOnRetry: true
+    timeout: PT10M
+
+  - id: save_decision
+    type: io.kestra.plugin.scripts.shell.Commands
+    description: "Parse output agen, gabungkan dengan bukti angka dari file sumber, tulis keputusan ke data/decisions/ dalam skema warungforge.decision/v1."
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    env:
+      DECISION_ACTION: "{{ outputs['decide']['jsonOutput']['action'] | default('review_manual') }}"
+      DECISION_TITLE: "{{ outputs['decide']['jsonOutput']['action_title'] | default('') }}"
+      DECISION_REASON: "{{ outputs['decide']['jsonOutput']['reason'] | default('') }}"
+      DECISION_CONFIDENCE: "{{ outputs['decide']['jsonOutput']['confidence'] | default(0.0) }}"
+      DECISION_IMPACT: "{{ outputs['decide']['jsonOutput']['expected_impact'] | default('') }}"
+      DECISION_EVIDENCE: "{{ outputs['decide']['jsonOutput']['evidence_notes'] | default('') }}"
+      WARUNG_ID: "{{ inputs.warung_id }}"
+      DECISION_DATE: "{{ inputs.date }}"
+      EXECUTION_ID: "{{ execution.id }}"
+      WEATHER_SOURCE: "{{ outputs['fetch_weather']['vars']['weather_source'] }}"
+      DECISION_FILE: "{{ vars.decision_file }}"
+      ANALYTICS_FILE: "{{ vars.analytics_file }}"
+      PRICES_FILE: "{{ vars.prices_file }}"
+    commands:
+      - |
+        python3 - <<'PYEOF'
+        import json, os, re
+        from datetime import datetime, timezone
+        # Keputusan dibaca field-per-field dari jsonOutput agen (lihat env).
+        try:
+            conf = float(os.environ.get("DECISION_CONFIDENCE", "0") or 0)
+        except ValueError:
+            conf = 0.0
+        action = (os.environ.get("DECISION_ACTION", "") or "").strip()
+        agent = {"action": action if action else "review_manual",
+                 "action_title": os.environ.get("DECISION_TITLE", ""),
+                 "reason": os.environ.get("DECISION_REASON", ""),
+                 "confidence": conf,
+                 "expected_impact": os.environ.get("DECISION_IMPACT", ""),
+                 "evidence_notes": os.environ.get("DECISION_EVIDENCE", "")}
+        if agent["action"] == "review_manual" and not agent["reason"]:
+            agent["reason"] = "Agen tidak mengembalikan aksi yang valid; perlu review manual."
+        a = json.load(open(os.environ["ANALYTICS_FILE"]))
+        p = json.load(open(os.environ["PRICES_FILE"]))
+        t = a["totals_7d"]
+        kopi = next((x for x in p["items"] if x["item"] == "kopi_robusta_biji"), {})
+        decision = {
+          "schema_version": "warungforge.decision/v1",
+          "warung_id": os.environ["WARUNG_ID"],
+          "warung_name": a["warung_name"],
+          "date": os.environ["DECISION_DATE"],
+          "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+          "execution_id": os.environ["EXECUTION_ID"],
+          "flow": "warungforge.warung-decide",
+          "model": "qwen2.5-coder:3b (Ollama lokal, http://127.0.0.1:11434, tanpa API key)",
+          "weather_source": os.environ.get("WEATHER_SOURCE", "unknown"),
+          "action": agent["action"],
+          "action_title": agent.get("action_title", ""),
+          "reason": agent.get("reason", ""),
+          "confidence": float(agent.get("confidence", 0.0)),
+          "expected_impact": agent.get("expected_impact", ""),
+          "evidence_notes": agent.get("evidence_notes", ""),
+          "evidence": {
+            "analytics_7d": {"visits": t["visits"], "unique_visitors": t["unique_visitors"],
+                             "pageviews_total": t["pageviews_total"], "whatsapp_clicks": t["whatsapp_clicks"],
+                             "whatsapp_click_rate_pct": t["whatsapp_click_rate_pct"],
+                             "orders_via_whatsapp": t["orders_via_whatsapp"],
+                             "avg_bounce_rate_pct": t["avg_bounce_rate_pct"],
+                             "avg_session_seconds": t["avg_session_seconds"],
+                             "period": a["period"]},
+            "prices": {"kopi_robusta_biji_rp_per_kg": kopi.get("price"),
+                       "kopi_robusta_change_7d_pct": kopi.get("change_7d_pct"),
+                       "as_of": p["as_of"], "source_note": "snapshot contoh — lihat data/prices/bahan-pokok-2026-12-08.json"},
+            "weather": {"source": os.environ.get("WEATHER_SOURCE", "unknown"),
+                        "endpoint": "https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=31.71.01.1001"}
+          },
+          "status": "proposed",
+          "next_step": "Orkestrator (Cline CLI) membangun aksi ini sebagai PR ke web app warung."
+        }
+        path = os.environ["DECISION_FILE"]
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        json.dump(decision, open(path, "w"), indent=2, ensure_ascii=False)
+        print("DECISION WRITTEN: %s" % path)
+        print("ACTION: %s (confidence %.2f)" % (decision["action"], decision["confidence"]))
+        print("::" + json.dumps({"outputs": {"action": decision["action"], "confidence": decision["confidence"]}}, ensure_ascii=False) + "::")
+        PYEOF
+
+  - id: log_decision
+    type: io.kestra.plugin.core.log.Log
+    message: "Keputusan {{ inputs.warung_id }} {{ inputs.date }}: {{ outputs['save_decision']['vars']['action'] }} (confidence {{ outputs['save_decision']['vars']['confidence'] }}) -> {{ vars.decision_file }}"
+
+triggers:
+  - id: daily
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 7 * * *"
+    timezone: Asia/Jakarta
+    description: "Jalankan sense-decide tiap pagi 07:00 WIB untuk warung default."

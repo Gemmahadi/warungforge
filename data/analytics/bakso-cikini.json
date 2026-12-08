@@ -1,0 +1,178 @@
+{
+  "warung_id": "bakso-cikini",
+  "warung_name": "Warung Bakso Cikini",
+  "city": "Jakarta Pusat",
+  "site": "https://bakso-cikini.warungforge.dev",
+  "period": {
+    "from": "2026-12-02",
+    "to": "2026-12-08",
+    "days": 7
+  },
+  "source": "warungforge analytics (simulasi realistis — data contoh untuk demo hackathon, dibuat 8 Des 2026)",
+  "daily": [
+    {
+      "date": "2026-12-02",
+      "visits": 169,
+      "unique_visitors": 140,
+      "pageviews": {
+        "beranda": 131,
+        "menu": 175,
+        "promo": 94,
+        "kontak": 19
+      },
+      "pageviews_total": 419,
+      "whatsapp_clicks": 10,
+      "whatsapp_click_rate_pct": 5.92,
+      "orders_via_whatsapp": 7,
+      "bounce_rate_pct": 47.5,
+      "avg_session_seconds": 76,
+      "top_search_terms": [
+        "bakso cikini",
+        "es teh manis",
+        "bakso urat"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "visits": 189,
+      "unique_visitors": 151,
+      "pageviews": {
+        "beranda": 140,
+        "menu": 196,
+        "promo": 112,
+        "kontak": 22
+      },
+      "pageviews_total": 470,
+      "whatsapp_clicks": 11,
+      "whatsapp_click_rate_pct": 5.82,
+      "orders_via_whatsapp": 8,
+      "bounce_rate_pct": 45.4,
+      "avg_session_seconds": 75,
+      "top_search_terms": [
+        "bakso cikini",
+        "es teh manis",
+        "bakso urat"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "visits": 209,
+      "unique_visitors": 171,
+      "pageviews": {
+        "beranda": 175,
+        "menu": 240,
+        "promo": 131,
+        "kontak": 21
+      },
+      "pageviews_total": 567,
+      "whatsapp_clicks": 10,
+      "whatsapp_click_rate_pct": 4.78,
+      "orders_via_whatsapp": 6,
+      "bounce_rate_pct": 53.4,
+      "avg_session_seconds": 77,
+      "top_search_terms": [
+        "bakso cikini",
+        "es teh manis",
+        "bakso urat"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "visits": 311,
+      "unique_visitors": 264,
+      "pageviews": {
+        "beranda": 260,
+        "menu": 330,
+        "promo": 187,
+        "kontak": 32
+      },
+      "pageviews_total": 809,
+      "whatsapp_clicks": 18,
+      "whatsapp_click_rate_pct": 5.79,
+      "orders_via_whatsapp": 11,
+      "bounce_rate_pct": 47.9,
+      "avg_session_seconds": 82,
+      "top_search_terms": [
+        "bakso cikini",
+        "es teh manis",
+        "bakso urat"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "visits": 339,
+      "unique_visitors": 269,
+      "pageviews": {
+        "beranda": 285,
+        "menu": 380,
+        "promo": 259,
+        "kontak": 35
+      },
+      "pageviews_total": 959,
+      "whatsapp_clicks": 19,
+      "whatsapp_click_rate_pct": 5.6,
+      "orders_via_whatsapp": 13,
+      "bounce_rate_pct": 44.4,
+      "avg_session_seconds": 72,
+      "top_search_terms": [
+        "bakso cikini",
+        "es teh manis",
+        "bakso urat"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "visits": 282,
+      "unique_visitors": 221,
+      "pageviews": {
+        "beranda": 238,
+        "menu": 289,
+        "promo": 178,
+        "kontak": 28
+      },
+      "pageviews_total": 733,
+      "whatsapp_clicks": 15,
+      "whatsapp_click_rate_pct": 5.32,
+      "orders_via_whatsapp": 10,
+      "bounce_rate_pct": 45.4,
+      "avg_session_seconds": 67,
+      "top_search_terms": [
+        "bakso cikini",
+        "es teh manis",
+        "bakso urat"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "visits": 302,
+      "unique_visitors": 255,
+      "pageviews": {
+        "beranda": 241,
+        "menu": 336,
+        "promo": 204,
+        "kontak": 44
+      },
+      "pageviews_total": 825,
+      "whatsapp_clicks": 18,
+      "whatsapp_click_rate_pct": 5.96,
+      "orders_via_whatsapp": 10,
+      "bounce_rate_pct": 49.3,
+      "avg_session_seconds": 81,
+      "top_search_terms": [
+        "bakso cikini",
+        "es teh manis",
+        "bakso urat"
+      ]
+    }
+  ],
+  "totals_7d": {
+    "visits": 1801,
+    "unique_visitors": 1471,
+    "pageviews_total": 4782,
+    "whatsapp_clicks": 101,
+    "orders_via_whatsapp": 65,
+    "avg_bounce_rate_pct": 47.6,
+    "avg_session_seconds": 75.7,
+    "whatsapp_click_rate_pct": 5.61
+  }
+}

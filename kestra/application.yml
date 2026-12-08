@@ -1,0 +1,36 @@
+# WarungForge — konfigurasi Kestra standalone (lokal, tanpa Docker/Postgres).
+# Dipakai lewat MICRONAUT_CONFIG_FILES (di-set oleh kestra/setup-kestra.sh).
+# Repository + queue H2 (embedded, cukup untuk demo hackathon di VM),
+# storage lokal di ./data/storage. Semua path relatif terhadap KESTRA_HOME
+# (direktori kerja saat server dijalankan).
+micronaut:
+  server:
+    port: 8080
+
+datasources:
+  h2:
+    url: jdbc:h2:./data/kestra;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+kestra:
+  repository:
+    type: h2
+  queue:
+    type: h2
+  storage:
+    type: local
+    local:
+      base-path: ./data/storage
+  url: "http://localhost:8080/"
+  server:
+    # Kestra 2.1 menolak akses API anonim (401) tanpa basic-auth.
+    # Kredensial demo LOKAL saja (bukan rahasia) — JANGAN pakai config ini
+    # untuk server yang terekspos ke internet.
+    # SYARAT password (Kestra 2.x, fixed): min 8 karakter + 1 huruf besar +
+    # 1 huruf kecil + 1 angka; username harus alamat email valid.
+    # Flag `enabled` diabaikan di 2.x (auth selalu aktif) — jangan pakai.
+    basic-auth:
+      username: admin@kestra.io
+      password: Kestra123

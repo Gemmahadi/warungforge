@@ -1,0 +1,84 @@
+{
+  "source": "BMKG publik https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=31.71.01.1001 (Kel. Gambir, Jakarta Pusat)",
+  "fetched_at": "2026-12-08T06:15:00+07:00",
+  "note": "Respons ASLI dari API BMKG (bukan contoh). Dipakai flow sebagai fallback bila API tidak terjangkau saat eksekusi.",
+  "lokasi": {
+    "adm1": "31",
+    "adm2": "31.71",
+    "adm3": "31.71.01",
+    "adm4": "31.71.01.1001",
+    "provinsi": "DKI Jakarta",
+    "kotkab": "Kota Adm. Jakarta Pusat",
+    "kecamatan": "Gambir",
+    "desa": "Gambir",
+    "lon": 106.8267073562,
+    "lat": -6.1763842693,
+    "timezone": "Asia/Jakarta"
+  },
+  "ringkasan": {
+    "suhu_min_c": 25,
+    "suhu_max_c": 31,
+    "slot_3jam_total": 17,
+    "slot_hujan_tp_gt_0_mm": 13,
+    "hujan_terbesar_mm_per_3jam": 1.7,
+    "deskripsi_dominan": "Berawan"
+  },
+  "cuaca_3jam_berikutnya": [
+    {
+      "local_datetime": "2026-12-08 06:00:00",
+      "weather_desc": "Berawan",
+      "t_c": 26,
+      "tp_mm_3jam": 0.3,
+      "hu_pct": 92
+    },
+    {
+      "local_datetime": "2026-12-08 09:00:00",
+      "weather_desc": "Berawan",
+      "t_c": 29,
+      "tp_mm_3jam": 0.3,
+      "hu_pct": 80
+    },
+    {
+      "local_datetime": "2026-12-08 12:00:00",
+      "weather_desc": "Berawan",
+      "t_c": 31,
+      "tp_mm_3jam": 0.3,
+      "hu_pct": 71
+    },
+    {
+      "local_datetime": "2026-12-08 15:00:00",
+      "weather_desc": "Hujan Ringan",
+      "t_c": 27,
+      "tp_mm_3jam": 1.7,
+      "hu_pct": 87
+    },
+    {
+      "local_datetime": "2026-12-08 18:00:00",
+      "weather_desc": "Berawan",
+      "t_c": 27,
+      "tp_mm_3jam": 0.3,
+      "hu_pct": 90
+    },
+    {
+      "local_datetime": "2026-12-08 21:00:00",
+      "weather_desc": "Berawan",
+      "t_c": 27,
+      "tp_mm_3jam": 0,
+      "hu_pct": 90
+    },
+    {
+      "local_datetime": "2026-12-09 00:00:00",
+      "weather_desc": "Berawan",
+      "t_c": 26,
+      "tp_mm_3jam": 0,
+      "hu_pct": 92
+    },
+    {
+      "local_datetime": "2026-12-09 03:00:00",
+      "weather_desc": "Berawan",
+      "t_c": 26,
+      "tp_mm_3jam": 0.1,
+      "hu_pct": 93
+    }
+  ]
+}

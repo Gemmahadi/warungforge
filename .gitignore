@@ -1,0 +1,10 @@
+# WarungForge — yang tidak ikut ke GitHub
+node_modules/
+.next/
+out/
+*.log
+.DS_Store
+# Snapshot dashboard di-generate ulang tiap build (scripts/snapshot.mjs)
+apps/dashboard/public/snapshot.json
+# Model Ollama + tooling lokal (bukan bagian repo)
+tools/

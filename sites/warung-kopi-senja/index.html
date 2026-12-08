@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warung Kopi Senja — Ngopi Santai, Harga Warung</title>
+<meta name="description" content="Warung Kopi Senja: kopi tubruk, pisang goreng, wifi gratis. Buka 07:00–22:00. Pesan via WhatsApp.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">☕ Warung Kopi • Sejak 2018</p>
+    <h1 id="warung-name">Warung Kopi Senja</h1>
+    <p class="hero-tagline" id="warung-tagline">Ngopi tubruk di bawah langit senja — hangat, murah, bikin betah.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" id="cta-wa" href="#" target="_blank" rel="noopener">💬 Pesan via WhatsApp</a>
+      <a class="btn btn-menu" href="#menu">Lihat Menu ↓</a>
+    </div>
+    <div class="hero-meta">
+      <span id="meta-hours">🕖 Buka 07:00–22:00</span>
+      <span id="meta-wifi">📶 Wifi Gratis</span>
+      <span id="meta-open" class="open-badge">Buka Sekarang</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <h2>Tentang Warung Kami</h2>
+    <p id="warung-about">Warung kopi keluarga di pinggir jalan — tempat nongkrong warga, mahasiswa, dan pekerja pulang kantor. Kopi diseduh manual, pisang goreng digoreng dadakan, dan semua harga tetap harga warung.</p>
+    <ul class="facilities" id="facilities"></ul>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Menu &amp; Harga</h2>
+    <p class="menu-note">Semua harga sudah termasuk pajak. Pesan antar? Klik tombol WhatsApp di bawah.</p>
+    <div class="menu-search">
+      <input type="search" id="search" placeholder="Cari menu… mis. tubruk, pisang goreng" aria-label="Cari menu">
+    </div>
+    <div id="menu-list"></div>
+  </section>
+
+  <section class="info">
+    <div class="info-card">
+      <h3>🕖 Jam Buka</h3>
+      <p id="info-hours">Senin–Minggu<br>07:00–22:00 WIB</p>
+    </div>
+    <div class="info-card">
+      <h3>📍 Alamat</h3>
+      <p id="info-address">Jl. Senja No. 12, Yogyakarta</p>
+    </div>
+    <div class="info-card">
+      <h3>💬 Pesan Antar</h3>
+      <p><a id="info-wa" href="#" target="_blank" rel="noopener">Chat WhatsApp</a><br><span id="info-wa-number"></span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong id="footer-name">Warung Kopi Senja</strong> • Dibangun otomatis oleh <a href="https://github.com/Gemmahadi/warungforge">WarungForge</a></p>
+  <p class="footer-note">Harga dapat berubah sewaktu-waktu. Terakhir diperbarui: <span id="updated"></span></p>
+</footer>
+
+<a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
+<script src="app.js"></script>
+</body>
+</html>
